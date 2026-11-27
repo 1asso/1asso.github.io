@@ -427,8 +427,10 @@ html.js.g-own-snap:has(> body.proto-grid) { scroll-snap-type: none; }
 /* The hint: the next room's ground at the poster's foot, in its twelve columns (six on a phone), as they'll rise
    there, each meeting the next in the middle of its gutter and the first and last running out to the screen's edges,
    as the poster's ground's do; under the screen's foot, unseen, until it plays (the motion, below). At its height
-   it's three quarters of the bottom margin, clear of the lede and its descenders. Whichever app comes first, its room
-   is the next screen, and the hint is its ground. */
+   it's three quarters of the bottom margin, clear of the lede and its descenders. It's clipped to that strip, and
+   waits a pixel past it: else, at rest, an edge of it could be drawn along the foot (a fraction of a pixel, rounded
+   up), and on a phone it would show whole under the small viewport's foot, behind the browser's bar. Whichever app
+   comes first, its room is the next screen, and the hint is its ground. */
 .g-hint {
   position: absolute;
   z-index: 7;
@@ -437,6 +439,7 @@ html.js.g-own-snap:has(> body.proto-grid) { scroll-snap-type: none; }
   bottom: 0;
   height: calc(var(--hero-bottom) * 0.75);
   container-type: inline-size;
+  overflow: clip;
   pointer-events: none;
 }
 .g-hint i {
@@ -449,7 +452,7 @@ html.js.g-own-snap:has(> body.proto-grid) { scroll-snap-type: none; }
   left: var(--x0);
   width: calc(var(--span) * var(--P) + 1px);
   background: var(--ground);
-  translate: 0 100%;
+  translate: 0 calc(100% + 1px);
 }
 .g-hint i:first-child { --x0: 0px; width: calc(var(--m) + var(--span) * var(--P) - var(--g) / 2 + 0.5px); }
 .g-hint i:last-child { width: auto; right: 0; }
@@ -1231,10 +1234,10 @@ html:not(.js) .g-set--lark .rhythm { position: absolute; width: 1px; height: 1px
   html.g-arrived .g-hint i { animation: g-hint 6.5s 2 both; animation-delay: calc(2.2s + var(--col) * var(--span) * 30ms); }
   .g-fx:not(.g-at-hero) .g-hint i { animation-play-state: paused; }
   @keyframes g-hint {
-    0% { translate: 0 100%; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    0% { translate: 0 calc(100% + 1px); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
     12% { translate: 0 0; animation-timing-function: linear; }
     18% { translate: 0 0; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
-    32%, 100% { translate: 0 100%; }
+    32%, 100% { translate: 0 calc(100% + 1px); }
   }
 
   /* A room's dots come out of its name's i's once the columns have built it (.is-here), one after another, as the
