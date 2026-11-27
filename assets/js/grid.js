@@ -1230,7 +1230,6 @@
       return;
     }
     if (arrival.on() && arrival.left(y)) arrival.finish();
-    if (y !== y0) arrival.poke();
     clearTimeout(rest);
     rest = setTimeout(rested, 160);
     if (keep()) { queue(); return; }
@@ -1688,7 +1687,7 @@
   // so clicks into register as the columns settle. The header's copy is uncovered over each column once its leading
   // edge has passed most of the header's band, and the poster's foot over each as it lands. Once the last has settled,
   // the heading takes over from the columns' copies, and the void is let go. The beats that finish the poster are
-  // grid.css's, timed from .is-struck; the tease is timed here.
+  // grid.css's, timed from .is-struck, as the tide at its foot is (it rises once the poster has arrived, .g-arrived).
   // A room, where the page opens on one (a link to it, /#lark or the apps' /#contact, or to a passage in it; a reload
   // or a step back to it: start, below): the void is laid in its screen, under its columns (grid.css), which are held
   // down there; then they rise over it as a step's do, by time, in the room's own rhythm, carrying its name and its
@@ -1810,22 +1809,10 @@
       pushes();
       draw(r);
     };
-    // The reader came back to the poster after leaving it alone: Michi's ground, once.
-    var calm = 0;
-    var poke = function () { calm = now(); };
     // Pressed, wheeled or touched before it's over: the screen, at once.
     ['pointerdown', 'wheel', 'touchstart'].forEach(function (type) {
       window.addEventListener(type, function () { if (state === 'void' || state === 'strike') { clearTimeout(waited); finish(); } }, { passive: true, capture: true });
     });
-    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (type) { window.addEventListener(type, poke, { passive: true }); });
-    window.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || Math.abs(e.movementX) + Math.abs(e.movementY) > 2) poke(); }, { passive: true });
-    var tries = 0;
-    var tease = function () {
-      var free = on && anchor === 0 && !jump && Y() <= 1 && !document.hidden && now() - calm > 1500;
-      if (!free) { if (++tries < 5) later(1200, tease); return; }
-      hero.classList.add('is-teased');
-      later(1500, function () { hero.classList.remove('is-teased'); });
-    };
     var begin = function () {
       if (state !== 'void') return;
       // Safari may have shown a passage since the void went up (shown, above): then it's that screen that arrives.
@@ -1846,7 +1833,6 @@
       hero.classList.add('is-arriving', 'is-striking', 'is-struck');
       strike(t0);
       later(1600, function () { hero.classList.remove('is-struck'); });
-      later(2300, tease);
       queue();
     };
     // At once, composed: no arrival to play, or the reader moved first.
@@ -1864,7 +1850,7 @@
       } else if (playing) {
         if (!cols.length) lay();
         land();
-        hero.classList.remove('is-struck', 'is-teased');
+        hero.classList.remove('is-struck');
       } else {
         if (drawn() && painted()) {
           // No arrival after all (the screens didn't fit, and stack), but the void was already drawn (Chrome may
@@ -1926,8 +1912,6 @@
         hush(room);
         return true;
       },
-      // The reader did something (scrolled): the poster isn't left alone.
-      poke: poke,
       // Played in the deck's frame: the poster's columns; or, a room's being played by the deck, whether it's done.
       frame: function (t) {
         if (state !== 'strike') return false;

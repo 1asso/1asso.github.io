@@ -113,12 +113,13 @@ html.js.g-own-snap:has(> body.proto-grid) { scroll-snap-type: none; }
 /* ---------------------------------------------------------------- The first screen */
 
 /* A poster on the page's canvas: with the header, one screen. The tagline at the top, set to the measure; at the
-   foot, the lede, in the first three columns, and nothing else (the rooms introduce the apps). The grid is felt, not drawn.
+   foot, the lede, in the first three columns, and nothing else (the rooms introduce the apps) but the tide, the next
+   room's ground showing along the foot. The grid is felt, not drawn.
    Its layers stack by z-index, never by the order they come in: the void it opens on, its ground, the poster, the
-   strips of the tagline the columns carry, the tease and the header's copy (the
+   strips of the tagline the columns carry, the tide and the header's copy (the
    void lies over them all until the canvas strikes up over it, grid.js). */
 .g-stage { position: relative; z-index: 1; }
-.g-hero { position: relative; isolation: isolate; overflow: clip; background: var(--canvas); }
+.g-hero { position: relative; isolation: isolate; overflow: clip; background: var(--canvas); --hero-bottom: clamp(20px, 6svh, 60px); }
 .g-hero__main {
   position: relative;
   z-index: 2;
@@ -127,7 +128,6 @@ html.js.g-own-snap:has(> body.proto-grid) { scroll-snap-type: none; }
   min-height: calc(var(--sv) - var(--head-h));
   padding-block: var(--hero-top) var(--hero-bottom);
   --hero-top: clamp(14px, 4.2svh, 48px);
-  --hero-bottom: clamp(20px, 6svh, 60px);
   /* What the foot (the lede) needs under the tagline, which sizes the tagline on a short screen: a guess, a little over
      what it takes, for a page without the script, which measures it (--g-foot). And what that leaves the tagline,
      less the least gap between them (--hero-gap), wherever the type is sized by the height. */
@@ -326,7 +326,6 @@ html.js.g-own-snap:has(> body.proto-grid) { scroll-snap-type: none; }
   text-wrap: pretty;
   text-box: trim-both cap alphabetic;
 }
-
 /* The taller the screen for its width, the more lines, so that the tagline fills the poster down to the lede
    whatever its shape: each arrangement takes the lesser of its measure's size and its height's, and a screen takes
    the one that sets the type largest, or nearly (within about a twentieth), and fills it, rather than leave a band
@@ -375,7 +374,8 @@ html.js.g-own-snap:has(> body.proto-grid) { scroll-snap-type: none; }
   .g-lede { grid-column: 1 / span 9; max-width: 30em; }
 }
 @media (max-width: 719px) {
-  .g-hero__main { --foot: 96px; --hero-top: clamp(10px, 3svh, 28px); --hero-bottom: clamp(18px, 3.4svh, 32px); }
+  .g-hero { --hero-bottom: clamp(18px, 3.4svh, 32px); }
+  .g-hero__main { --foot: 96px; --hero-top: clamp(10px, 3svh, 28px); }
   .g-lede { grid-column: 1 / -1; }
 }
 
@@ -424,22 +424,43 @@ html.js.g-own-snap:has(> body.proto-grid) { scroll-snap-type: none; }
 .g-fx .g-cast__col { top: var(--head-h); }
 .g-fx .g-cast__plate { top: calc(-1 * var(--head-h)); }
 
-/* Michi's ground, teased in the first column at the foot (the motion, below), as its columns will rise there. */
-.g-tease {
+/* The tide: the next room's ground along the poster's foot, in its twelve columns (six on a phone), as they'll rise
+   there, each meeting the next in the middle of its gutter and the first and last running out to the screen's edges,
+   as the poster's ground's do. It keeps to the bottom margin, clear of the lede and its descenders: each column from
+   a ninth of the margin to three fifths of it. Still (under Reduce Motion, without the script), the columns stand
+   stepped down from the left, as a moment into their rise; in motion, a swell runs across them (the motion, below).
+   Whichever app comes first, its room is the next screen, and the tide is its ground. */
+.g-tide {
+  --last: 11;   /* the last column's number, from 0 */
   position: absolute;
   z-index: 7;
   left: 0;
+  right: 0;
   bottom: 0;
-  width: calc(var(--m) + (100% - 2 * var(--m) + var(--g)) / 12 - var(--g) / 2 + 0.5px);
-  height: 40px;
-  background: var(--ground);
-  translate: 0 100%;
+  height: calc(var(--hero-bottom) * 0.6);
+  container-type: inline-size;
   pointer-events: none;
 }
-.g-tease::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 80%, transparent); }
-.g-fx .g-tease { bottom: calc(var(--V) - var(--sv)); }
+.g-tide i {
+  --span: 1;
+  --P: calc((100cqw - 2 * var(--m) + var(--g)) / 12);
+  --x0: calc(var(--m) + var(--col) * var(--span) * var(--P) - var(--g) / 2 - 0.5px);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x0);
+  width: calc(var(--span) * var(--P) + 1px);
+  background: var(--ground);
+  translate: 0 calc(100% - var(--hero-bottom) * (0.11 + 0.49 * (var(--last) - var(--col)) / var(--last)));
+}
+.g-tide i:first-child { --x0: 0px; width: calc(var(--m) + var(--span) * var(--P) - var(--g) / 2 + 0.5px); }
+.g-tide i:last-child { width: auto; right: 0; }
+.g-fx .g-tide { bottom: calc(var(--V) - var(--sv)); }
 @media (max-width: 719px) {
-  .g-tease { width: calc(var(--m) + 2 * (100% - 2 * var(--m) + var(--g)) / 12 - var(--g) / 2 + 0.5px); }
+  .g-tide { --last: 5; }
+  .g-tide i { --span: 2; }
+  .g-tide i:nth-child(n+7) { display: none; }
+  .g-tide i:nth-child(6) { width: auto; right: 0; }
 }
 
 /* ---------------------------------------------------------------- Rooms */
@@ -1207,15 +1228,23 @@ html:not(.js) .g-set--lark .rhythm { position: absolute; width: 1px; height: 1px
   .g-hero.is-struck .g-tagline__set { animation: g-give 520ms var(--spring-give) 780ms; }
   @keyframes g-give { from { translate: -1.5px 0; } to { translate: 0 0; } }
 
-  /* The tease, once the poster has been left alone a moment (grid.js, .is-teased): Michi's ground lifts a few pixels in
-     the first column, once, and sinks back. */
-  .g-hero.is-teased .g-tease { animation: g-tease 1400ms linear; }
-  @keyframes g-tease {
-    0% { translate: 0 100%; animation-timing-function: var(--spring-click); }
-    40% { translate: 0 calc(100% - 14px); animation-timing-function: var(--ease-strike); }
-    70% { translate: 0 calc(100% - 14px); animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
-    100% { translate: 0 100%; }
+  /* The tide in motion: each column rises and falls, from a ninth of the bottom margin to three fifths of it, in two
+     swells at once, so the foot never quite repeats: a quicker one in its place (translate: 7s there and back, each
+     column an eighth of that after the one before it, so a swell is eight columns long and runs left to right) and a
+     slower, longer one over it (transform: 13s, a twentieth of that a column), the same way. Negative delays, a whole
+     number of swells back, so it's under way from the first frame. It rises from under the screen's foot once the poster has arrived (.g-arrived, grid.js), and in the deck it
+     moves only while the poster is the screen (.g-at-hero): past it, it's paused and sunk again, and rises once the
+     reader is back. */
+  .g-tide { transition: translate 900ms var(--ease); }
+  html.js:not(.g-arrived) .g-tide, .g-fx:not(.g-at-hero) .g-tide { translate: 0 100%; }
+  .g-tide i {
+    translate: 0 calc(100% - var(--hero-bottom) * 0.11);
+    animation: g-tide-a 3.5s ease-in-out infinite alternate, g-tide-b 6.5s ease-in-out infinite alternate;
+    animation-delay: calc(var(--col) * var(--span) * 0.875s - 14s), calc(var(--col) * var(--span) * 0.65s - 26s);
   }
+  .g-fx:not(.g-at-hero) .g-tide i { animation-play-state: paused; }
+  @keyframes g-tide-a { from { translate: 0 calc(100% - var(--hero-bottom) * 0.11); } to { translate: 0 calc(100% - var(--hero-bottom) * 0.43); } }
+  @keyframes g-tide-b { from { transform: translateY(0); } to { transform: translateY(calc(var(--hero-bottom) * -0.17)); } }
 
   /* A room's dots come out of its name's i's once the columns have built it (.is-here), one after another, as the
      tagline's did; a spine's along its line. Until then they're sunk in their stems. */
@@ -1258,7 +1287,7 @@ html:not(.js) .g-set--lark .rhythm { position: absolute; width: 1px; height: 1px
 
 /* Forced colors take the grounds: no deck (the script that would draw it doesn't), no grid, no columns. */
 @media (forced-colors: active) {
-  .g-tease, .g-void, .g-ground { display: none; }
+  .g-tide, .g-void, .g-ground { display: none; }
   /* Forced colors set a plate behind each line of text, and each word of the tagline is a box of its own, whose
      plate would cut off the descenders of the line above (the y of "tiny"): the big type goes without. */
   .g-tagline, .g-name, .g-motto, .g-mail { forced-color-adjust: none; color: CanvasText; }
@@ -1269,7 +1298,7 @@ html:not(.js) .g-set--lark .rhythm { position: absolute; width: 1px; height: 1px
   .g-mi::after, .g-ms::after { background: LinkText; }
 }
 @media print {
-  .g-tease, .g-void { display: none; }
+  .g-tide, .g-void { display: none; }
   .g-screen { background: none; }
   /* What grid.js measured on the screen (a room's foot, Michi's words and name, the Studio's paragraph and footer, the
      first screen's foot) means nothing on the page: the sheet's own sizes are taken, as they are without the script. */
