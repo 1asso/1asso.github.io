@@ -9,8 +9,8 @@ scripts: [album, lark, kozeni, grid]
   The home page: Swiss editorial, the site's 12-column grid made visible and kinetic.
 
   The first screen is a poster, the tagline and the lede at its foot and nothing else (the rooms after it introduce
-  the apps, a screen each, and the running index over them leads to each) but the tide under it, the next room's
-  ground showing along the foot, and it arrives the way every screen after it does. For a beat the screen is the ink
+  the apps, a screen each, and the running index over them leads to each), and it arrives the way every screen after
+  it does. For a beat the screen is the ink
   (true black in dark mode, so nothing flashes white at night), and only the
   square mark lit, its bit coming out of its notch. Then twelve columns of the canvas (six on a phone) strike up the
   full height of the screen, left to right, quicker as they go, as Michi's will, each carrying its strip of the
@@ -18,9 +18,9 @@ scripts: [album, lark, kozeni, grid]
   pass. Then the i's dots, square bits the width of the stem, pop
   out of their stems one after another, the square full stop slides in along the baseline and clicks onto the right
   margin, and the poster gives a pixel and settles. Readable by about two thirds of a second, still by
-  about two seconds; then the tide rises along the foot, and moves while the reader is on the poster (grid.css).
-  Under Reduce Motion, without the script, in forced colors and on paper, the poster is simply there, composed, the
-  tide's columns standing still, stepped (none in forced colors or on paper).
+  about two seconds; a moment later, and once more after that, the next room's ground rises a little along the foot
+  and falls away, the hint (grid.css). Under Reduce Motion, without the script, in forced colors and on paper, the
+  poster is simply there, composed.
 
   Then a room for each app, and the Studio with Contact: one screen each. Scrolling snaps a screen at a time (CSS
   scroll snap; the keys that step a screen and the wheel are taken by grid.js, so they go the same way in every browser,
@@ -112,13 +112,13 @@ scripts: [album, lark, kozeni, grid]
         {%- endfor %}
       </div>
       {%- comment -%}
-        The tide: the next room's ground along the poster's foot, in twelve columns (six on a phone), rising and falling
-        as it moves across (grid.css). Whichever app comes first in apps.yml, its room is the next screen, and the tide
-        is its ground. The poster fits the screen to the pixel, and a Mac shows no scrollbar: without it, some readers
-        took the poster for the whole page.
+        The hint: the next room's ground at the poster's foot, in twelve columns (six on a phone), which rise a little
+        and fall away, twice, once the poster has arrived (grid.css). Whichever app comes first in apps.yml, its room is
+        the next screen, and the hint is its ground. The poster fits the screen to the pixel, and a Mac shows no
+        scrollbar: without it, some readers took the poster for the whole page.
       {%- endcomment %}
       {%- assign opening = site.data.apps | first %}
-      <div class="g-tide" aria-hidden="true" style="--ground: var(--{{ opening.first }}-room)">{% for n in (1..12) %}<i style="--col: {{ forloop.index0 }}"></i>{% endfor %}</div>
+      <div class="g-hint" aria-hidden="true" style="--ground: var(--{{ opening.first }}-room)">{% for n in (1..12) %}<i style="--col: {{ forloop.index0 }}"></i>{% endfor %}</div>
     </section>
   </div>
   <h2 class="visually-hidden" id="g-apps-title">Apps</h2>

@@ -1687,7 +1687,7 @@
   // so clicks into register as the columns settle. The header's copy is uncovered over each column once its leading
   // edge has passed most of the header's band, and the poster's foot over each as it lands. Once the last has settled,
   // the heading takes over from the columns' copies, and the void is let go. The beats that finish the poster are
-  // grid.css's, timed from .is-struck, as the tide at its foot is (it rises once the poster has arrived, .g-arrived).
+  // grid.css's, timed from .is-struck, as the hint at its foot is (from once the poster has arrived, .g-arrived).
   // A room, where the page opens on one (a link to it, /#lark or the apps' /#contact, or to a passage in it; a reload
   // or a step back to it: start, below): the void is laid in its screen, under its columns (grid.css), which are held
   // down there; then they rise over it as a step's do, by time, in the room's own rhythm, carrying its name and its

@@ -169,11 +169,11 @@ each carrying its strip of the screen's big type (a room's name and number, the 
 built a column at a time; each app's columns keep its own time (Michi's struck home left to right like a postmark,
 Lark's as a call and its echo, Kozeni's counted in like coins), and the Studio's come down as a curtain. Over the
 rooms the header carries a running index, 01 Michi 02 Lark 03 Kozeni. The page opens on the void, the ink with only
-the mark lit, for 0.3s, and then the first screen, or the room the address names, strikes up over it. Along the
-first screen's foot runs the tide: the next room's ground in its columns, stepped, a swell moving across them while
-the reader is there (the screen fits the window exactly, and with no scrollbar on a Mac some readers took it for the
-whole page). The privacy page's first screen and the not-found page open the same way; the privacy page's parts
-arrive as their bands come up the screen, each in its app's time.
+the mark lit, for 0.3s, and then the first screen, or the room the address names, strikes up over it. A moment after
+the first screen has arrived, and once more after that, the next room's ground rises a little along its foot and
+falls away (the screen fits the window exactly, and with no scrollbar on a Mac some readers took it for the whole
+page). The privacy page's first screen and the not-found page open the same way; the privacy page's parts arrive as
+their bands come up the screen, each in its app's time.
 
 It's all in each page's own files (`grid.css` and `grid.js`, `doc.css` and `doc.js`, `lost.css` and `lost.js`),
 whose comments say how each part works and why. The home page's keys and wheel (`grid.js`, "Keys and the

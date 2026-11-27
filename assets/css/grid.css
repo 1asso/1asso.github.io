@@ -113,12 +113,12 @@ html.js.g-own-snap:has(> body.proto-grid) { scroll-snap-type: none; }
 /* ---------------------------------------------------------------- The first screen */
 
 /* A poster on the page's canvas: with the header, one screen. The tagline at the top, set to the measure; at the
-   foot, the lede, in the first three columns, and nothing else (the rooms introduce the apps) but the tide, the next
-   room's ground showing along the foot. The grid is felt, not drawn.
+   foot, the lede, in the first three columns, and nothing else (the rooms introduce the apps). The grid is felt, not drawn.
    Its layers stack by z-index, never by the order they come in: the void it opens on, its ground, the poster, the
-   strips of the tagline the columns carry, the tide and the header's copy (the
+   strips of the tagline the columns carry, the hint and the header's copy (the
    void lies over them all until the canvas strikes up over it, grid.js). */
 .g-stage { position: relative; z-index: 1; }
+/* (The bottom margin is the first screen's, not its poster's alone: the hint at its foot keeps to it too.) */
 .g-hero { position: relative; isolation: isolate; overflow: clip; background: var(--canvas); --hero-bottom: clamp(20px, 6svh, 60px); }
 .g-hero__main {
   position: relative;
@@ -424,24 +424,22 @@ html.js.g-own-snap:has(> body.proto-grid) { scroll-snap-type: none; }
 .g-fx .g-cast__col { top: var(--head-h); }
 .g-fx .g-cast__plate { top: calc(-1 * var(--head-h)); }
 
-/* The tide: the next room's ground along the poster's foot, in its twelve columns (six on a phone), as they'll rise
+/* The hint: the next room's ground at the poster's foot, in its twelve columns (six on a phone), as they'll rise
    there, each meeting the next in the middle of its gutter and the first and last running out to the screen's edges,
-   as the poster's ground's do. It keeps to the bottom margin, clear of the lede and its descenders: each column from
-   a ninth of the margin to three fifths of it. Still (under Reduce Motion, without the script), the columns stand
-   stepped down from the left, as a moment into their rise; in motion, a swell runs across them (the motion, below).
-   Whichever app comes first, its room is the next screen, and the tide is its ground. */
-.g-tide {
-  --last: 11;   /* the last column's number, from 0 */
+   as the poster's ground's do; under the screen's foot, unseen, until it plays (the motion, below). At its height
+   it's three quarters of the bottom margin, clear of the lede and its descenders. Whichever app comes first, its room
+   is the next screen, and the hint is its ground. */
+.g-hint {
   position: absolute;
   z-index: 7;
   left: 0;
   right: 0;
   bottom: 0;
-  height: calc(var(--hero-bottom) * 0.6);
+  height: calc(var(--hero-bottom) * 0.75);
   container-type: inline-size;
   pointer-events: none;
 }
-.g-tide i {
+.g-hint i {
   --span: 1;
   --P: calc((100cqw - 2 * var(--m) + var(--g)) / 12);
   --x0: calc(var(--m) + var(--col) * var(--span) * var(--P) - var(--g) / 2 - 0.5px);
@@ -451,16 +449,15 @@ html.js.g-own-snap:has(> body.proto-grid) { scroll-snap-type: none; }
   left: var(--x0);
   width: calc(var(--span) * var(--P) + 1px);
   background: var(--ground);
-  translate: 0 calc(100% - var(--hero-bottom) * (0.11 + 0.49 * (var(--last) - var(--col)) / var(--last)));
+  translate: 0 100%;
 }
-.g-tide i:first-child { --x0: 0px; width: calc(var(--m) + var(--span) * var(--P) - var(--g) / 2 + 0.5px); }
-.g-tide i:last-child { width: auto; right: 0; }
-.g-fx .g-tide { bottom: calc(var(--V) - var(--sv)); }
+.g-hint i:first-child { --x0: 0px; width: calc(var(--m) + var(--span) * var(--P) - var(--g) / 2 + 0.5px); }
+.g-hint i:last-child { width: auto; right: 0; }
+.g-fx .g-hint { bottom: calc(var(--V) - var(--sv)); }
 @media (max-width: 719px) {
-  .g-tide { --last: 5; }
-  .g-tide i { --span: 2; }
-  .g-tide i:nth-child(n+7) { display: none; }
-  .g-tide i:nth-child(6) { width: auto; right: 0; }
+  .g-hint i { --span: 2; }
+  .g-hint i:nth-child(n+7) { display: none; }
+  .g-hint i:nth-child(6) { width: auto; right: 0; }
 }
 
 /* ---------------------------------------------------------------- Rooms */
@@ -1228,23 +1225,17 @@ html:not(.js) .g-set--lark .rhythm { position: absolute; width: 1px; height: 1px
   .g-hero.is-struck .g-tagline__set { animation: g-give 520ms var(--spring-give) 780ms; }
   @keyframes g-give { from { translate: -1.5px 0; } to { translate: 0 0; } }
 
-  /* The tide in motion: each column rises and falls, from a ninth of the bottom margin to three fifths of it, in two
-     swells at once, so the foot never quite repeats: a quicker one in its place (translate: 7s there and back, each
-     column an eighth of that after the one before it, so a swell is eight columns long and runs left to right) and a
-     slower, longer one over it (transform: 13s, a twentieth of that a column), the same way. Negative delays, a whole
-     number of swells back, so it's under way from the first frame. It rises from under the screen's foot once the poster has arrived (.g-arrived, grid.js), and in the deck it
-     moves only while the poster is the screen (.g-at-hero): past it, it's paused and sunk again, and rises once the
-     reader is back. */
-  .g-tide { transition: translate 900ms var(--ease); }
-  html.js:not(.g-arrived) .g-tide, .g-fx:not(.g-at-hero) .g-tide { translate: 0 100%; }
-  .g-tide i {
-    translate: 0 calc(100% - var(--hero-bottom) * 0.11);
-    animation: g-tide-a 3.5s ease-in-out infinite alternate, g-tide-b 6.5s ease-in-out infinite alternate;
-    animation-delay: calc(var(--col) * var(--span) * 0.875s - 14s), calc(var(--col) * var(--span) * 0.65s - 26s);
+  /* The hint, twice: 2.2s after the poster has arrived (.g-arrived, grid.js), and again 6.5s on, the next room's
+     columns rise from under the screen's foot, a moment apart, left to right, hold, and fall away; then nothing more.
+     In the deck it plays only while the poster is the screen (.g-at-hero), and waits while the reader is past it. */
+  html.g-arrived .g-hint i { animation: g-hint 6.5s 2 both; animation-delay: calc(2.2s + var(--col) * var(--span) * 30ms); }
+  .g-fx:not(.g-at-hero) .g-hint i { animation-play-state: paused; }
+  @keyframes g-hint {
+    0% { translate: 0 100%; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    12% { translate: 0 0; animation-timing-function: linear; }
+    18% { translate: 0 0; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
+    32%, 100% { translate: 0 100%; }
   }
-  .g-fx:not(.g-at-hero) .g-tide i { animation-play-state: paused; }
-  @keyframes g-tide-a { from { translate: 0 calc(100% - var(--hero-bottom) * 0.11); } to { translate: 0 calc(100% - var(--hero-bottom) * 0.43); } }
-  @keyframes g-tide-b { from { transform: translateY(0); } to { transform: translateY(calc(var(--hero-bottom) * -0.17)); } }
 
   /* A room's dots come out of its name's i's once the columns have built it (.is-here), one after another, as the
      tagline's did; a spine's along its line. Until then they're sunk in their stems. */
@@ -1287,7 +1278,7 @@ html:not(.js) .g-set--lark .rhythm { position: absolute; width: 1px; height: 1px
 
 /* Forced colors take the grounds: no deck (the script that would draw it doesn't), no grid, no columns. */
 @media (forced-colors: active) {
-  .g-tide, .g-void, .g-ground { display: none; }
+  .g-hint, .g-void, .g-ground { display: none; }
   /* Forced colors set a plate behind each line of text, and each word of the tagline is a box of its own, whose
      plate would cut off the descenders of the line above (the y of "tiny"): the big type goes without. */
   .g-tagline, .g-name, .g-motto, .g-mail { forced-color-adjust: none; color: CanvasText; }
@@ -1298,7 +1289,7 @@ html:not(.js) .g-set--lark .rhythm { position: absolute; width: 1px; height: 1px
   .g-mi::after, .g-ms::after { background: LinkText; }
 }
 @media print {
-  .g-tide, .g-void { display: none; }
+  .g-hint, .g-void { display: none; }
   .g-screen { background: none; }
   /* What grid.js measured on the screen (a room's foot, Michi's words and name, the Studio's paragraph and footer, the
      first screen's foot) means nothing on the page: the sheet's own sizes are taken, as they are without the script. */
