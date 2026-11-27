@@ -59,7 +59,7 @@ The colors:
   color on the home page, and its part of the privacy page opens on a band of it.
 - `room_text`: `light` for white text on that ground, or `dark` for ink. Everything in the room is
   in that ink, the quietest of it at 84% (92% in an ink room at night), so pick a ground that gives that at least
-  4.5:1 in both modes: white needs a deep color (Lark's own color gives even full white only 4:1, which is why its
+  4.5:1 in both modes: white needs a deep color (Lark's own color gives white at 84% only 4.2:1, which is why its
   room is a deeper teal).
 - `color` and `color_dark`: the app's own color, in light and dark mode, for its bits on the page's canvas: the
   square bits of its part's lists on the privacy page, and the underline of the privacy page's link to that part

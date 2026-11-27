@@ -3,7 +3,7 @@ layout: doc
 title: Privacy
 description: "How the Tiny Bit Studio website and its apps, Michi, Lark and Kozeni, handle your data: no accounts, no analytics, ads or tracking, and nothing collected by us."
 permalink: /privacy/
-updated: 2026-11-10
+updated: 2026-11-27
 body_class: proto-grid-doc
 styles: [doc]
 scripts: [doc]
@@ -195,7 +195,12 @@ Apart from syncing with your iCloud, and loading the artwork of what’s on scre
 ### Podcast search
 {: .margin}
 
-When you search, Lark sends what you’ve typed to Apple’s podcast directory (the iTunes Search API), shortly after you stop typing or when you press Search. Opening a show sends the show’s ID, to list its episodes. Artwork, in results and on your library’s cards, loads from the addresses the directory returns whenever it’s shown. [Apple’s privacy policy](https://www.apple.com/legal/privacy/en-ww/) applies. Your last ten searches are kept on your device until you clear them.
+When you search, Lark sends what you’ve typed to Apple’s podcast directory (the iTunes Search API), shortly after you stop typing or when you press Search. Opening a show sends the show’s ID, to list its episodes. Artwork, in results, on the charts and on your library’s cards, loads from the addresses the directory returns whenever it’s shown. [Apple’s privacy policy](https://www.apple.com/legal/privacy/en-ww/) applies. Your last ten searches are kept on your device until you clear them.
+
+### Podcast charts
+{: .margin}
+
+The Podcasts tab opens on the top shows in a language, from Apple’s podcast charts. To show them, Lark asks the iTunes Store’s top podcasts feed for one country where the language is spoken, such as Japan for Japanese, sending only that country’s code, and asks again when what it has is more than an hour old. To show who makes the shows your library’s episodes came from, and what kind of show each is, it sends those shows’ IDs to Apple’s podcast directory, in one request. [Apple’s privacy policy](https://www.apple.com/legal/privacy/en-ww/) applies.
 
 ### Podcasts
 {: .margin}
@@ -235,7 +240,7 @@ Media files, transcripts, card stills, recordings, explanations, settings, recen
 ### Lark Pro
 {: .margin}
 
-Lark Pro, in You&nbsp;→ Support, is one purchase through Apple’s App Store, not a subscription. It takes the limit off AI transcripts and unlocks every accent color. Apple handles the payment, and we never see your payment details. Lark asks the App Store whether your Apple Account has Lark Pro, bought on any of your devices or shared with you through Family Sharing, and keeps only the answer, on your device. It keeps no receipt, amount or date.
+Lark Pro, in You&nbsp;→ Support, is one purchase through Apple’s App Store, not a subscription. It takes the limit off AI transcripts and unlocks every palette. Apple handles the payment, and we never see your payment details. Lark asks the App Store whether your Apple Account has Lark Pro, bought on any of your devices or shared with you through Family Sharing, and keeps only the answer, on your device. It keeps no receipt, amount or date.
 
 Without Lark Pro, Lark makes three AI transcripts a week. To count them, it keeps a note of each one it makes (the material’s ID and when you asked for it), up to the last 500, and when it started counting and the latest time your device’s clock has shown, on your device only, even once a material is deleted.
 

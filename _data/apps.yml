@@ -23,7 +23,7 @@
 #                       part of the privacy page opens on a band of it.
 #   room_text           light (white text) or dark (ink text) on that ground. Every text in the room is that
 #                       ink at 84% or more (92% on an ink room at night), which must hold 4.5:1 on both grounds:
-#                       white needs a deep ground (Lark's color gives it 4.0:1, so its room is a deeper teal),
+#                       white needs a deep ground (Lark's color gives it 4.2:1, so its room is a deeper teal),
 #                       and ink a light one (Kozeni's coral is deeper at night, about as Michi's and Lark's are,
 #                       and its ink there is at 92% or more, site.css)
 #   icon                file prefix in /assets/images/icons/: <icon>-light-<size>.webp, <icon>-dark-<size>.webp
@@ -60,10 +60,10 @@ lark:
   pitch: Practice speaking a language by&nbsp;shadowing real&nbsp;material.
   store:
     url: https://apps.apple.com/us/app/lark-language-shadowing/id6817513150
-  color: "#3E8995"
-  color_dark: "#36A9B5"
-  room: "#276A73"
-  room_dark: "#1F5961"
+  color: "#137686"
+  color_dark: "#137686"
+  room: "#106472"
+  room_dark: "#0D5561"
   room_text: light
   icon: lark
   icon_alt: "The Lark app icon: a black lark singing, its head thrown back and its gold beak open."
