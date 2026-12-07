@@ -408,12 +408,6 @@ Write to [{{ site.email }}](mailto:{{ site.email }}) with any question about pri
 ## Credits
 {: #credits}
 
-Lark’s App Store screenshots show stills from these videos, and lines of the first one’s narration, transcribed and translated by Lark. All three are licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-
-- [里海ー北海道知床半島](https://www.youtube.com/watch?v=0uEZ1OdLhC4) by UN University
-- [田舎暮らしvlog｜雨の日の夜をお菓子作りして過ごす｜プリン｜パエリアディナー](https://www.youtube.com/watch?v=7UObm37dc_4) by nekoniwa
-- [ALBALATE DEL ARZOBISPO \| Pueblos con encanto a vista de dron](https://www.youtube.com/watch?v=fgS2YxBWT5c) by La COMARCA TV
-
-Their creators aren’t connected with Tiny Bit Studio and don’t endorse Lark.
+Lark’s App Store screenshots show stills from [里海ー北海道知床半島](https://www.youtube.com/watch?v=0uEZ1OdLhC4) by UN University, and lines of its narration, transcribed and translated by Lark. The film is licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). UN University isn’t connected with Tiny Bit Studio and doesn’t endorse Lark.
 
 Michi’s seal is Wu Ju’s 道, adapted from [Modelbooks of the Three Rarities Hall, Vol. 17: Transcription of Six Poems, Including “A Tamed Flying Deity Being Saddled”](https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/21773?dep=P&mode=full). The National Palace Museum, Taipei, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) @ www.npm.gov.tw. The museum doesn’t endorse Michi.
