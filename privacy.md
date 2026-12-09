@@ -3,7 +3,7 @@ layout: doc
 title: Privacy
 description: "How the Tiny Bit Studio website and its apps, Michi, Lark and Kozeni, handle your data: no accounts, no analytics, ads or tracking, and nothing collected by us."
 permalink: /privacy/
-updated: 2026-12-07
+updated: 2026-12-08
 body_class: proto-grid-doc
 styles: [doc]
 scripts: [doc]
@@ -317,7 +317,7 @@ Kozeni keeps your entries (amount and its currency, expense or income, category,
 ### iCloud
 {: .margin}
 
-If iCloud is on for Kozeni, your entries, categories, recurring items and budgets sync between your devices through Apple’s CloudKit, in your iCloud account’s private database. Entries in Recently deleted sync too, until they’re removed. Your currency settings sync between your devices too, through iCloud’s key-value storage: your main currency, whether Multiple currencies is on, the currency of the last entry you logged, the currency Kozeni gave your earlier entries when it updated, and your answer when it asks about them. Your other settings, the widget’s summary and the saved highlights stay on each device, and Kozeni Pro doesn’t sync through iCloud at all: each device asks the App Store (see Kozeni Pro). Kozeni has no sync switch of its own: it follows iCloud, which you can turn off for Kozeni in the Settings app, under your name&nbsp;→ iCloud. A household syncs on its own, through its owner’s iCloud (see Household). [Apple’s privacy policy](https://www.apple.com/legal/privacy/en-ww/) covers iCloud.
+If iCloud is on for Kozeni, your entries, categories, recurring items and budgets sync between your devices through Apple’s CloudKit, in your iCloud account’s private database. Entries in Recently deleted sync too, until they’re removed. Your currency settings sync between your devices too, through iCloud’s key-value storage: your main currency, the currency of the last entry you logged, the currency Kozeni gave your earlier entries when it updated, and your answer when it asks about them. Your other settings, the widget’s summary and the saved highlights stay on each device, and Kozeni Pro doesn’t sync through iCloud at all: each device asks the App Store (see Kozeni Pro). Kozeni has no sync switch of its own: it follows iCloud, which you can turn off for Kozeni in the Settings app, under your name&nbsp;→ iCloud. A household syncs on its own, through its owner’s iCloud (see Household). [Apple’s privacy policy](https://www.apple.com/legal/privacy/en-ww/) covers iCloud.
 
 ### Exchange rates
 {: .margin}
@@ -376,7 +376,7 @@ Settings&nbsp;→ Support&nbsp;→ Feedback opens a draft email to {{ site.suppo
 ### Export and import
 {: .margin}
 
-Settings&nbsp;→ Library&nbsp;→ Data&nbsp;→ Export data makes three CSV files, of your entries, categories and budgets, and hands them to the share sheet; where they go next is up to you. They leave out Recently deleted, your settings and the saved highlights. In a household, they’re the household’s, and the entries file names who logged each entry. With Multiple currencies on, the entries file says each entry’s currency, as a household’s budgets file says each budget’s. Kozeni writes them to its temporary folder on your device, where they stay until iOS clears it. Import data reads one CSV file that you pick and adds its rows to Kozeni; in a household, it asks first, since everyone in it will see the entries. Kozeni can’t open any file you haven’t picked.
+Settings&nbsp;→ Library&nbsp;→ Data&nbsp;→ Export data makes three CSV files, of your entries, categories and budgets, and hands them to the share sheet; where they go next is up to you. They leave out Recently deleted, your settings and the saved highlights. In a household, they’re the household’s, and the entries file names who logged each entry. The entries file says each entry’s currency, as a household’s budgets file says each budget’s. Kozeni writes them to its temporary folder on your device, where they stay until iOS clears it. Import data reads one CSV file that you pick and adds its rows to Kozeni; in a household, it asks first, since everyone in it will see the entries. Kozeni can’t open any file you haven’t picked.
 
 ### Deleting
 {: .margin}
